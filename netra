@@ -1,0 +1,231 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background: #08111f;
+    color: #edf4ff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+button,input,select{
+    font-family: inherit;
+}
+button{
+    background: #287ee8;
+    border: 0;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover{
+    background: #1765c3;
+}
+.topbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 4%;
+    background: #111f34;
+    border-bottom: 1px solid #2a3d59;
+
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    
+}
+.brand-logo{
+    background: #287ee8;
+    border-radius: 10px;
+    padding: 12px 16px ;
+    letter-spacing: 3px;
+
+}
+.brand h1{
+    color: #2d09e0;
+    letter-spacing: 4px
+}
+.brand p{
+    font-size: 9px;
+    color: #91a8c5;
+}
+nav{
+    display: flex;
+    gap: 20px;
+}
+nav a{
+    color: #c5c5c6;
+    text-decoration: none;
+    font-size: 13px;
+
+}
+nov a:hover{
+    color: #cccece;
+}
+.header-right{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: aqua;
+    font-size: 11px;
+
+}
+.online-dot{
+    width: 9px;
+    height: 9px;
+    background: #289cc9;
+    border-radius: 50%;
+}
+#clock{
+    color: #f3f2f7;
+    margin-left: 10px; 
+    font-family: 11px;
+}
+.page{
+    padding: 35px 5% ;
+}
+.page p{
+    color: #7c7c98;
+}
+.kpi-grid{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+
+}
+.kpi-card,.panel{
+    background: #111f34;
+    border: 1px solid #08111f;
+    border-radius: 12px;
+}
+.kpi-card{
+    padding: 30px;
+    transition: 0.2s;
+}
+.kpi-card:hover{
+    border-color: #3bf80b;
+    border-radius: 100px;
+    }
+    .kpi-card span{
+        font-weight: bold;
+        font-size: 12px;
+}
+    .kpi-card h2{
+        color: #674af8;
+        font-size: 29px;
+        margin: 14px 0 8px;
+    }
+    .kpi-card p{
+        color: #9b9ba1;
+        font-family: 12px;
+    }
+    .section-heading{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-button: 20px;
+    }
+    .section-heading {
+        font-size:20px;
+        margin-button:8px;
+}
+.section-heading p{
+    color:#91a8c5;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA Robot Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class ="brand">
+        <div class="brand-logo">N</div>
+        <div>
+            <h1>NETRA</h1>
+            <p>ROBOT MISSION CONTROL</p>
+        </div>
+       </div>
+       <nav>
+          <a href="dashboard">Dashboard</a>
+          <a href="fleet">Fleet</a>
+          <a href="telemetry">Telemetry</a>
+          <a href="alerts">Alerts</a>
+       </nav>
+       <div class="header-right">
+        <span class="online-dot"></span>
+        <span>SYSTEM ONLINE</span>
+        <strong id="clock">--:--:--</strong>
+       </div>
+       <button id="dispatch-open" type="button">+Dispatch Mission</button>
+    </header>
+    <main class="page">
+      <section class="kpi-grid">
+        <article class="kpi-card">
+            <span>ROVERS ONLINE</span>
+            <h2 id="online-counts">6/6</h2>
+            <p>Active rover Units</p>
+        </article>
+        <article class="kpi-card">
+            <span>AVERAGE BATTERY</span>
+            <h2 id="Average-battery">74%</h2>
+            <p>Fleet battery level</p>
+        </article>
+        <article class="kpi-card">
+            <span>OPEN ALERTS</span>
+            <h2 id="open-alerts">1</h2>
+            <p>Requires Attention</p>
+        </article>
+        <article class="kpi-card">
+            <span>DISTANCE TODAY</span>
+            <h2 id="distance">13.6km</h2>
+            <p>Total Simulated distance</p>
+        </article>
+       </section>
+       <section id="dashboard"class="section-heading">
+           <div>
+               <h2>Fleet Overview</h2>
+               <p>Monitor all campus rover activities</p>
+           </div>
+           <span class="live-tag">● LiIVE MONITORING</span>
+       </section>
+       <section class="panel"id="fleet">
+        <div class="panel-title">
+            <div>
+                <h2>Fleet Management</h2>
+                <p>Capus rover information</p>
+            </div>
+            <input type="search"id="rover-search" placeholder="Search rover or zone...">
+        </div>
+        <div class="table-container">
+            <table>
+                <thread>
+                    <tr>
+                        <th>ROVER ID</th>
+                        <th>Zone</th>
+                        <th>Status</th>
+                        <th>Battery</th>
+                        <th>Temperature</th>
+                        <th>Sonar Distance</th>
+                        <th>Speed</th>
+                    </tr>
+                </thread>
+            </table>
+
+        </div>
+
+       </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>product Inventory</title>
+</head>
+<body>
+    <h2>product Inventory Management</h2>
+    select catagory;
+    <select id="catgory">
+        <option value="All">All</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Grocery">Grocery</option>
+    </select>
+    <h3>Product-Records</h3>
+    <div id="record"></div>
+
+    <h3>In-Stock product</h3>
+    <p id="names"></p>
+
+    <h3>Total value of in-stock items</h3>
+    <p id="Total"></p>
+
+     <script>
+        //Array of objects
+
+        const products = [
+            {name:"Laptop",id:"p101",categeory:"Electronics",price:50000,status:"In-stock"},
+             {name:"Headphones",id:"p102",categeory:"Electronics",price:20000,status:"In-stock"},
+             {name:"smart-phone",id:"p103",categeory:"Electronics",price:30000,status:"In-stock"},
+             {name:"rice-bag",id:"p104",categeory:"Grocery",price:2000,status:"In-stock"},
+             {name:"oil",id:"p105",categeory:"Grocery,price:100",status:"In-stock"},   
+        ];
+        function display(){
+
+            let catagory = document.getElementById("categeory").value;
+        }
+     </script>
+</body>
+</html>
